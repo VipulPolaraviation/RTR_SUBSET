@@ -1,0 +1,735 @@
+
+      /* Set the dimensions of the page to 1366x768 pixels */
+      html, body {
+        margin: 0;
+        padding: 0;
+        height: 100vh;
+        width: 100vw;
+/*         position: relative;  
+        overflow: hidden; */
+        }
+        /* Hide the scrollbars */
+        body {
+        position: relative;  
+        overflow: hidden;
+        background-image: url('../img/mainpanel2.png') !important;
+        background-size: cover !important; /* Ensures the background scales nicely */
+        background-position: center !important;
+        background-repeat: no-repeat !important;
+        z-index: -1; /* Pushes the background behind all other content */
+        }
+
+      #Flight_Plan {
+/*       width: 530px;
+      height: 181px;
+		  position: relative;
+		  background-color: rgb(0,0,0 ); */
+      width: 108px;
+      height: 240px;
+		  position: absolute; 
+      top: 10px;
+      left: 20px;
+		  background-color: rgb(56, 56, 56);
+
+      }
+
+      #Flight_Progress {
+        /*       width: 530px;
+              height: 181px;
+              position: relative;
+              background-color: rgb(0,0,0 ); */
+              width: 530px;
+              height: 208px;
+              position: absolute; 
+              top: 12px;
+              left: 176px;
+              background-color: rgb(0,0,0 );
+
+              }
+
+              #FromTo {
+                /*       width: 530px;
+                      height: 181px;
+                      position: relative;
+                      background-color: rgb(0,0,0 ); */
+                      width: 530px;
+                      height: 28px;
+                      position: absolute; 
+                      top: 184px;
+                      left: 176px;
+                      background-color: rgb(0,0,0 );
+        
+                      }
+
+      #Flight_Data {
+        /*       width: 530px;
+              height: 181px;
+              position: relative;
+              background-color: rgb(0,0,0 ); */
+              width: 530px;
+              height: 28px;
+              position: absolute; 
+              top: 220px;
+              left: 176px;
+              background-color: rgb(0,0,0 );
+
+              }
+
+/* Your positioned container */
+#Message_Board {
+  width: 648px;
+  height: 240px;
+  position: absolute;
+  top: 7px;
+  left: 766px;
+  background-color: rgb(0,0,0);
+}
+
+/* A staging wrapper so the overlay can be absolutely positioned */
+#Message_Board .mb-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* Keep your original colors for the raw text store, but hide them visually;
+   use !important to override inline width/height on the <textarea> */
+#Flt_Message {
+  box-sizing: border-box;
+  width: 100% !important;
+  height: 100% !important;
+  position: relative;
+  background-color: rgb(56,56,56);
+  /* raw text stays in the value, but we render it above for colors */
+  color: transparent;
+  caret-color: white;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  font-weight: bold;
+  overflow-y: auto;
+  padding: 6px 8px;
+  border: 1px solid #444;
+  border-radius: 4px;
+}
+
+/* Visual render layer */
+#Flt_Message_render {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  padding: 6px 8px;     /* match textarea padding */
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  font-weight: bold;
+  white-space: pre-wrap;
+  color: rgb(180,180,180);    /* default line color */
+  pointer-events: none;       /* clicks scroll the textarea underneath */
+  z-index: 1;
+  /* border transparent so the textarea’s border shows */
+  border: 1px solid transparent;
+  border-radius: 4px;
+}
+
+/* line styles */
+.log-line { display: block; }
+.log-captain { color: #d9f829; font-weight: 800; } /* bright yellow */
+
+
+	  #Wx_Panel {
+/*     width: 342px;
+    height: 181px;
+		position: relative;
+		background-color: rgb(20,20,20 ); */
+    width: 400px;
+    height: 200px;
+    position: absolute; 
+    top: 20px;
+    left: 1480px;
+    background-color: rgb(0,0,0 );
+
+    }
+
+    #Inst_Panel {
+/*     width: 530px;
+    height: 406px;
+		position: relative;
+		background-color: rgb(68,68,68 ); */
+    width: 638px;
+    height: 473px;
+    position: absolute; 
+    top: 302px;
+    left: 56px;
+    background-color: rgb(65, 65, 70);
+
+    }
+
+    #Map_Display {
+/*     width: 494px;
+    height: 406px;
+		position: relative;
+		background-color: rgb(0,0,0 ); */
+    width: 607px;
+    height: 476px;
+    position: absolute; 
+    top: 303px;
+    left: 791px;
+    background-color:rgb(0,0,0 );
+
+    }
+
+    #Nav_Route {
+      position: absolute;
+      top: 781px;
+      left: 791px;
+      width: 600px;
+      height: 20px;
+      color: white;
+      font-family: "Arial Narrow", Arial, sans-serif;
+      font-size: 15px;
+      background: rgba(0, 0, 0, 0); /* Fully transparent */
+      text-align: center; /* Center text horizontally */
+      z-index: 9999; /* Bring the div to the front */
+  }
+
+	  #svg-container {
+		position: absolute;
+		top: 40px;
+		left: 52px;
+		width: 100%;
+		height: 100%;
+	  }
+
+	  #svg-container-fltdisp {
+		position: absolute;
+		top: 20px;
+		left: 20px;
+		width: 100%;
+		height: 100%;
+	  }
+
+	  #svg-box{ position:absolute;
+      top:0px;
+      left:0px;
+      height:100%;
+      width:100% 
+      }
+
+    #FLT_INFO {
+    position: absolute;  
+    top:300px;
+    left:1475px;
+    width: 414px;
+    height: 477px;
+
+/* 		background-color: rgb(80,80,80);
+    display: flex;
+    flex-wrap: wrap; */
+    color: rgb(255,255,255);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    }  
+
+/*   #FLT_INFO {
+  display: flex;
+  flex-wrap: wrap;
+  color: rgb(255,255,255);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  } */
+
+  #FLT_INFO input {
+  padding: 0px;
+  margin: 1px;
+  width: 92%;
+  background-color: rgb(125, 131, 57); /*rgb(207,226,243);*/
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  font-weight: bold;
+  }
+  .FLEX_GRID {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 6px; /* Add some spacing for better readability */
+    align-items: center; /* Ensure consistent alignment */
+  }
+  
+  .FLEX_GRID label {
+    display: flex;
+    align-items: left; /* Center the text vertically */
+    justify-content: flex-start; /* Align the labels to the right */
+    white-space: nowrap; /* Prevent text wrapping */
+    line-height: 1; /* Set a consistent line height */
+    font-size: 14px; /* Ensure font size matches input */
+    padding: 0; /* Remove padding */
+  }
+  
+  .FLEX_GRID input {
+    width: 92%; /* Adjust to fit within the grid cell */
+/*     padding: 4px; 
+    border: 1px solid #ccc;
+    border-radius: 2px; */
+    box-sizing: border-box; /* Ensure padding doesn't affect size */
+    line-height: 1; /* Match the line height of labels */
+    font-size: 14px; /* Ensure font size matches labels */
+  }
+  
+  #VHF1 {
+  top:852px;
+  left:32px;  
+  width: 290px;
+  height: 200px;
+	position: absolute;
+	background-color: rgb(51, 51, 51);
+  box-shadow: 
+  inset 4px 4px 6px rgba(50, 50, 50, 0.25),    /* Dark shadow on bottom-right */
+  inset -4px -4px 6px rgba(0, 0, 0, 0.7); /* Light highlight on top-left */
+  }
+  #radio_lcdvhf1 {
+    position: relative;
+    width: 170px;  /* Adjust as needed */
+    height: 40px;
+    background-color: #494949; /* Neutral background to show highlights/shadows */
+    border-radius: 8px; /* Optional rounding */
+    border: 4px solid #696868; /* Thin border to enhance 3D effect */
+  
+    /* Inset shadows for beveled look */
+    box-shadow: 
+      inset 4px 4px 6px rgba(0, 0, 0, 0.25),    /* Dark shadow on bottom-right */
+      inset -4px -4px 6px rgba(255, 255, 255, 0.7); /* Light highlight on top-left */
+
+  }
+
+
+	#VHF2 {
+    top:852px;
+    left:382px;  
+    width: 290px;
+    height: 200px;
+    position: absolute;
+    background-color:rgb(51, 51, 51);
+    box-shadow: 
+    inset 4px 4px 6px rgba(50, 50, 50, 0.25),    /* Dark shadow on bottom-right */
+    inset -4px -4px 6px rgba(0, 0, 0, 0.7); /* Light highlight on top-left */
+  }
+  #radio_lcdvhf2 {
+    position: relative;
+    width: 170px;  /* Adjust as needed */
+    height: 40px;
+    background-color: #494949; /* Neutral background to show highlights/shadows */
+    border-radius: 8px; /* Optional rounding */
+    border: 4px solid #696868; /* Thin border to enhance 3D effect */
+  
+    /* Inset shadows for beveled look */
+    box-shadow: 
+      inset 4px 4px 6px rgba(0, 0, 0, 0.25),    /* Dark shadow on bottom-right */
+      inset -4px -4px 6px rgba(255, 255, 255, 0.7); /* Light highlight on top-left */
+  }
+
+	#HF {
+    top:852px;
+    left:732px;  
+    width: 290px;
+    height: 200px;
+    position: absolute;
+    background-color:rgb(51, 51, 51);
+    box-shadow: 
+    inset 4px 4px 6px rgba(50, 50, 50, 0.25),    /* Dark shadow on bottom-right */
+    inset -4px -4px 6px rgba(0, 0, 0, 0.7); /* Light highlight on top-left */
+  }
+  #radio_lcdhf {
+    position: relative;
+    width: 170px;  /* Adjust as needed */
+    height: 40px;
+    background-color: #494949; /* Neutral background to show highlights/shadows */
+    border-radius: 8px; /* Optional rounding */
+    border: 4px solid #696868; /* Thin border to enhance 3D effect */
+  
+    /* Inset shadows for beveled look */
+    box-shadow: 
+      inset 4px 4px 6px rgba(0, 0, 0, 0.25),    /* Dark shadow on bottom-right */
+      inset -4px -4px 6px rgba(255, 255, 255, 0.7); /* Light highlight on top-left */
+  }
+
+	#XPDR{
+    top:852px;
+    left:1084px;  
+    width: 140px;
+    height: 200px;
+    position: absolute;
+    background-color:rgb(51, 51, 51);
+    box-shadow: 
+    inset 4px 4px 6px rgba(50, 50, 50, 0.25),    /* Dark shadow on bottom-right */
+    inset -4px -4px 6px rgba(0, 0, 0, 0.7); /* Light highlight on top-left */
+  }
+
+	#RADIO_SEL{
+    top:852px;
+    left:1230px;  
+    width: 148px;
+    height: 200px;
+    position: absolute;
+    background-color:rgb(51, 51, 51);
+    box-shadow: 
+    inset 4px 4px 6px rgba(50, 50, 50, 0.25),    /* Dark shadow on bottom-right */
+    inset -4px -4px 6px rgba(0, 0, 0, 0.7); /* Light highlight on top-left */
+  }
+
+  #TxMsg{
+      width: 194px;
+      height: 16px;
+      background-color: rgb(51, 51, 51);
+      position: absolute;
+      left: 1424px;
+      top: 830px;
+      color: white;            /* White text color */
+      font-size: 12px;         /* Font size 12px */
+      text-align: center;      /* Horizontally center text */
+      line-height: 16px;       /* Vertically center by matching element height */
+      overflow: hidden;        /* Optional: hide overflow if text too long */
+      white-space: nowrap;     /* Optional: prevent text wrapping */
+  }
+    /* Container for the progress bar */
+    .progress-container {
+      width: 194px;
+      height: 16px;
+      background-color: rgb(51, 51, 51);
+      position: absolute;
+      left: 1424px;
+      top: 850px;
+      border: 2px solid #7e7e7e;
+      border-radius: 8px;
+      overflow: hidden;
+      z-index: 9999;
+    }
+
+    /* Actual progress bar */
+/*  
+    .progress-bar {
+      height: 100%;
+      background-color: #4caf50;
+      width: 0%; 
+      border-radius: 3px;
+      overflow: hidden;
+    }
+ */
+.progress-bar {
+  position: relative;
+  height: 100%;
+  width: 0%;
+  border-radius: 8px;
+  overflow: hidden;
+
+  /* 10×10% color bands (change colors if you like) */
+  background-image:
+    linear-gradient(90deg,
+      #f03737 0% 10%,   /* 0–10%   */
+      #f16e31 10% 20%,  /* 10–20%  */
+      #df9e27 20% 30%,  /* 20–30%  */
+      #e0c31f 30% 40%,  /* 30–40%  */
+      #bcdd2a 40% 50%,  /* 40–50%  */
+      #8cf536 50% 60%,  /* 50–60%  */
+      #5eff00 60% 70%,  /* 60–70%  */
+      #29f376 70% 80%,  /* 70–80%  */
+      #27c6e2 80% 90%,  /* 80–90%  */
+      #7f6bf1 90% 100%  /* 90–100% */
+    ),
+
+    /* 10% dividers (brighter) */
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 calc(10% - 2px),
+      rgba(255,255,255,0.75) calc(10% - 2px) 10%
+    ),
+
+    /* 5% dividers (subtle) */
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 calc(5% - 1px),
+      rgba(255,255,255,0.35) calc(5% - 1px) 5%
+    );
+}
+
+
+
+
+
+	#PTTINT{
+  top:860px;
+  left:1458px;    
+  width: 165px;
+  height: 205px;
+  position: absolute;
+  background-color: rgb(51, 51, 51);
+  }
+
+	#CLOCK{
+  top:852px;
+  left:1710px;  
+  width: 182px;
+  height: 182px;
+  position: absolute;
+  background-color: rgb(50,50,50 );
+  cursor: pointer;
+  }
+
+  #Timer {
+    font-size: 1.4rem;
+    color: white;
+    text-shadow: 0 0 10px #00ff00;
+    top:1034px;
+    left:1776px;  
+    position: absolute;
+    background-color: rgb(50,50,50 );
+
+}
+
+  .button {
+  display: inline-block;
+  border-radius: 8px;
+  background-color: grey;
+  border: none;
+  color: white;
+  text-align: center;
+  font-size: 16px;
+  padding: 2px;
+  width: 50px;
+  transition: all 0.5s;
+  cursor: pointer;
+  margin: 4px;
+  }
+      
+  .button span {
+  cursor: pointer;
+  display: inline-block;
+  position: relative;
+  transition: 0.5s;
+  }
+  
+  .button span:after {
+  content: '\00bb';
+  position: absolute;
+  opacity: 0;
+  top: 0;
+  right: -20px;
+  transition: 0.5s;
+  }
+  
+  .button:hover span {
+  padding-right: 25px;
+  }
+  
+  .button:hover span:after {
+  opacity: 1;
+  right: 0;
+  }  
+
+  /* Extra states layered on top of your existing .button */
+/* Only paint cyan when NOT flashing; let keyframes control color while flashing */
+.btn-ready:not(.btn-flash) { background-color: aqua !important; }
+
+
+  .btn-active { background-color: purple !important; color: #fff !important; }
+  .btn-active[disabled] { opacity: 1 !important; }   /* keep it vivid while disabled */
+  .btn-done   { background-color: green !important; color: #fff !important; }
+
+  /* Make sure animation wins over the .button { transition: all } */
+.btn-flash {
+  animation: btnPulse 1s ease-in-out infinite !important;
+  transition: none !important;         /* neutralize the global 'transition: all' */
+  will-change: filter, box-shadow;     /* hint for smoother anim */
+}
+  
+  @keyframes btnPulse {
+    0%   { filter: brightness(100%); box-shadow: 0 0 0 rgba(0,0,0,0.2); }
+    50%  { filter: brightness(125%); box-shadow: 0 0 14px rgba(0,0,0,0.35); }
+    100% { filter: brightness(100%); box-shadow: 0 0 0 rgba(0,0,0,0.2); }
+  }
+
+  /* Slightly dim disabled buttons (optional) */
+  .button:disabled { opacity: 0.85; cursor: not-allowed; }  
+
+/* Fallback pulse ring */
+.btn-flash {
+  position: relative;
+  overflow: visible;                 /* allow ring to show outside */
+}
+.btn-flash::after {
+  content: "";
+  position: absolute;
+  inset: -6px;                       /* ring around the button */
+  border-radius: 10px;
+  border: 2px solid rgba(0, 200, 255, 0.9);
+  animation: ringPulse 1s ease-in-out infinite;
+  pointer-events: none;              /* don’t block clicks */
+}
+@keyframes ringPulse {
+  0%   { opacity: 0.2; transform: scale(1.00); }
+  50%  { opacity: 0.9; transform: scale(1.06); }
+  100% { opacity: 0.2; transform: scale(1.00); }
+}
+
+/* Strong, visible color-flash using discrete frames */
+.button.btn-flash {
+  /* override any global transitions that dampen the effect */
+  transition: none !important;
+  animation: colorFlash 700ms steps(2, end) infinite !important;
+}
+
+@keyframes colorFlash {
+  0%, 19%   { background-color: aqua;     color:#000; }
+  20%, 49%  { background-color: #ffd54f;  color:#000; } /* amber */
+  50%, 79%  { background-color: #ff5252;  color:#fff; } /* red */
+  80%, 100% { background-color: aqua;     color:#000; }
+}
+
+
+  .tippy-tooltip {
+    position: absolute;
+    z-index: 9999;
+  }
+
+@keyframes flashBorder {
+  0%, 100% {
+    border-color: 8px solid red;
+  }
+  50% {
+    border-color: transparent;
+  }
+}
+
+#openModalBtn {
+  border: 8px solid red;
+  animation: flashBorder 1s infinite;
+}
+  /* === ModalPop CSS === */
+
+/* Background overlay with fade-in/out */
+.modalpop-overlay {
+  display: block;             /* Always block for transitions */
+  visibility: hidden;         /* Hidden by default */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.6);
+  z-index: 9999;
+  opacity: 0;
+  transition: opacity 0.5s ease, visibility 0.5s ease;
+  pointer-events: none;       /* Ignore clicks when hidden */
+}
+
+/* Overlay visible state */
+.modalpop-overlay.show {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;       /* Reactivate clicks */
+}
+
+/* ModalPop box */
+.modalpop-box {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.9); /* Slightly smaller initially */
+  width: 50%;
+  background: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+  text-align: left;
+  max-height: 80%;
+  overflow-y: auto;
+  opacity: 0;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+/* ModalPop visible animation */
+.modalpop-overlay.show .modalpop-box {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1); /* Scale-up pop effect */
+}
+
+/* Heading */
+.modalpop-box h2 {
+  margin-top: 0;
+  text-align: center;
+}
+
+/* Message blocks */
+.modalpop-message {
+  margin: 10px 0;
+  padding: 8px;
+  border-left: 4px solid #007BFF;
+  background: #f5f9ff;
+}
+
+/* Footer with checkbox and button */
+.modalpop-footer {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.modalpop-footer input[type="checkbox"] {
+  margin-right: 10px;
+}
+
+.modalpop-footer button {
+  margin-top: 15px;
+  padding: 10px 20px;
+  background-color: #007BFF;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.modalpop-footer button:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+/* Responsive: make modal larger on mobile */
+@media (max-width: 768px) {
+  .modalpop-box {
+    width: 80%;
+  }
+}
+
+body {
+  cursor: default;
+}
+
+/* Group 1: use pointer.png */
+#vhf1onoff, 
+#vhf2onoff, 
+#hfonoff, 
+#vhf1tx, 
+#vhf2tx, 
+#hftx {
+  cursor: url('../img/pointer.png'), auto;
+}
+
+/* Group 2: use swipe.png */
+#vhf1freq, 
+#vhf2freq, 
+#hffreq, 
+#vhf1vol, 
+#vhf2vol, 
+#hfvol,
+#TCASMODE {
+  cursor: url('../img/swipe.png'), auto;
+}
+
+#INTCOM,
+#PTT {
+  cursor: url('../img/pttcur.png'), auto;
+}
+
+#VHF1btnUp,
+#VHF1btnDown,
+#VHF2btnUp,
+#VHF2btnDown {
+    cursor: pointer;
+}
